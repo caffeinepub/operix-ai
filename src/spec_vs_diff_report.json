@@ -1,0 +1,77 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T12:13:03.821Z",
+  "summary": "Diff adds a new Operix AI landing page component with dark/glassmorphism styling utilities, a waitlist form with client-side validation and React Query submission hook, and a Motoko backend method to accept waitlist entries with duplicate-email rejection. However, backend persistence across upgrades (stable storage) is not evidenced, and several “exact copy/sections/assets” requirements cannot be fully verified due to truncation.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Implement all required landing page sections in the specified order with the exact required copy (including exact Hero CTA label, Beta Invite exact text, Footer contents, etc.).",
+      "reason": "The main landing page file is truncated, so the diff summary does not provide verifiable evidence that all required sections exist in the correct order and that the exact required strings (notably the Hero primary CTA label, Beta Invite exact sentence, and Footer details) are present.",
+      "evidence": [
+        "frontend/src/components/landing/OperixLandingPage.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Show clear error state on failed waitlist submission and allow retry without navigation.",
+      "reason": "WaitlistForm error UI is truncated right at the error Alert rendering, so it is not possible to confirm the full error message rendering/behavior from the provided diff summary.",
+      "evidence": [
+        "frontend/src/components/landing/WaitlistForm.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Persist waitlist entries in stable storage so they remain after canister upgrades/restarts.",
+      "reason": "Backend stores entries in an in-memory `let entries = Map.empty<...>()` with no `stable var`, no stable data structure, and no preupgrade/postupgrade hooks shown; persistence across upgrades is not evidenced.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Dashboard Preview Mockup section must include a single prominent dashboard mockup image loaded from a static asset under frontend/public/assets/generated (operix-dashboard-mockup.dim_1600x900.png).",
+      "reason": "The landing page is truncated before the Dashboard Preview section is shown, and there is no evidence in the diff summary of referencing `/assets/generated/operix-dashboard-mockup.dim_1600x900.png` or adding the required image asset under `frontend/public/assets/generated`.",
+      "evidence": [
+        "frontend/src/components/landing/OperixLandingPage.tsx (truncated)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Backend query method `getWaitlistEntryByEmail` added.",
+      "reason": "BuildRequest only requires a public method to create a waitlist entry and return a success/error result; a lookup query method was not requested.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Internet Identity authentication context/provider and identity-aware actor creation logic introduced.",
+      "reason": "Authentication/user accounts are explicitly listed as a non-goal for waitlist signups; adding Internet Identity login infrastructure is beyond the requested scope for the landing page + waitlist submission.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/main.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.68,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/landing/OperixLandingPage.tsx",
+    "frontend/src/components/landing/WaitlistForm.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useSubmitWaitlistEntry.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/validation.ts",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

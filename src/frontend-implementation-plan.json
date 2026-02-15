@@ -1,0 +1,132 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Operix AI landing page + waitlist signup (frontend-only)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Apply a futuristic dark glassmorphism theme with neon blue/purple accents across the single-page Operix AI landing page (no pricing).",
+      "acceptanceCriteria": [
+        "Landing page uses a dark theme with glassmorphism-style cards/panels and consistent neon blue/purple accent highlights.",
+        "Typography is clean and modern and consistent across headings, body, buttons, and forms.",
+        "No pricing section or pricing CTAs appear anywhere on the page."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styling for a dark, futuristic glassmorphism look (background, typography defaults, neon accent variables, glass panel utilities) applied consistently. Ensure no pricing-related styles or CTAs are introduced."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme as needed to support consistent neon blue/purple accents, glow/shadow utilities, and glassmorphism-friendly colors while keeping the existing configuration intact."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-page App shell that applies the dark theme styling and renders the full landing page content in one scrollable page (no pricing sections/CTAs)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement all required landing page sections in the specified order with exact provided copy, including footer details and placeholders.",
+      "acceptanceCriteria": [
+        "Hero section displays exactly: Headline “Hire an AI Employee for Your Business”, subheadline “Automate replies, follow-ups, invoices & reminders — 24/7.”, and a primary CTA button labeled “Join Early Access — Free Beta”.",
+        "Problem section clearly explains businesses lose clients due to late replies and missed follow-ups (English).",
+        "Features section lists exactly these five features: AI Auto Replies; Lead Tracking Dashboard; Invoice Generator; Payment Reminders; Business Workflow Automation.",
+        "How It Works section shows three steps in order: 1) Connect your business 2) Train your AI assistant 3) Automate conversations & operations.",
+        "Beta Invite section includes exactly: “We’re launching Operix AI soon. Join the early access waitlist to test before public release.”",
+        "Waitlist form includes two labeled fields (Full Name, Email Address) and submit button labeled “Request Early Access”.",
+        "Footer includes brand name “Operix AI”, a contact email (as plain text or mailto), and social links placeholders (non-functional placeholders are acceptable)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/landing/OperixLandingPage.tsx",
+          "operation": "create",
+          "description": "Create the single-page landing layout and all sections in the exact required order, enforcing the exact provided copy where specified and ensuring English-only text. Use the shadcn-ui component set (e.g., Button, Input, Card) to implement premium glass panels, form controls, and CTAs; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the landing page component so the full experience renders as the app’s single page (and ensure there are no pricing sections/CTAs anywhere)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add high-conversion interactions: hero CTA scroll-to-waitlist, client-side validation, and inline success/error states without navigation.",
+      "acceptanceCriteria": [
+        "Hero CTA scrolls to (or focuses) the waitlist form section.",
+        "Client-side validation prevents submission when Full Name is empty or Email Address is not a valid email format.",
+        "On success, the UI shows a confirmation message and disables or resets the form appropriately.",
+        "On failure, the UI shows an error message and allows retry."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/validation.ts",
+          "operation": "create",
+          "description": "Add lightweight client-side validators for required name and email format to support inline form validation."
+        },
+        {
+          "path": "frontend/src/components/landing/WaitlistForm.tsx",
+          "operation": "create",
+          "description": "Create the waitlist form UI with labeled fields (Full Name, Email Address), button label “Request Early Access”, inline validation messages, and success/error display states without navigation. Use shadcn-ui form primitives (e.g., Input, Button, optional Alert) to provide clear feedback; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/landing/OperixLandingPage.tsx",
+          "operation": "modify",
+          "description": "Implement hero CTA behavior to scroll/focus to the WaitlistForm section (e.g., via ref/anchor), and ensure the form is embedded in the correct section order."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Connect the waitlist form submission to the existing backend actor using the app’s existing useActor + React Query patterns, handling loading/success/error states without changing immutable frontend paths.",
+      "acceptanceCriteria": [
+        "Submitting the form calls the backend waitlist method and handles loading/success/error states in the UI.",
+        "No changes are required in any immutable frontend paths; integration is done via new components/hooks or existing non-immutable files.",
+        "Network/actor errors are surfaced to the user in a readable message."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useSubmitWaitlistEntry.ts",
+          "operation": "create",
+          "description": "Add a React Query mutation hook that uses the existing useActor pattern to call the backend waitlist submission capability (submitWaitlistEntry) and normalizes success/error outcomes for the UI."
+        },
+        {
+          "path": "frontend/src/components/landing/WaitlistForm.tsx",
+          "operation": "modify",
+          "description": "Wire form submission to the new mutation hook, showing loading state on the button, handling structured success (confirmation + reset/disable) and structured errors (including duplicateEmail), and surfacing network/actor failures in readable text. Use shadcn-ui feedback components if available (e.g., Alert); verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add a Dashboard Preview section featuring a static futuristic AI automation dashboard mockup image from generated assets, matching the neon glass aesthetic.",
+      "acceptanceCriteria": [
+        "Dashboard Preview section is visually distinct and includes a single prominent dashboard mockup image.",
+        "The image is loaded from a static asset under frontend/public/assets/generated (not served from the backend).",
+        "The mockup styling aligns with the page’s dark, futuristic, neon-accent aesthetic."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/operix-dashboard-mockup.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated dashboard mockup image asset at this exact path for use in the Dashboard Preview section."
+        },
+        {
+          "path": "frontend/public/assets/generated/operix-hero-bg.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated abstract hero background image asset at this exact path for use behind/within the Hero section."
+        },
+        {
+          "path": "frontend/src/components/landing/OperixLandingPage.tsx",
+          "operation": "modify",
+          "description": "Render the Dashboard Preview section with the static image from frontend/public/assets/generated/operix-dashboard-mockup.dim_1600x900.png and apply glass/neon framing. Also wire the Hero section background using frontend/public/assets/generated/operix-hero-bg.dim_1920x1080.png, ensuring it matches the dark glass/neon aesthetic."
+        }
+      ]
+    }
+  ]
+}

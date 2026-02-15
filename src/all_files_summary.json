@@ -1,0 +1,18 @@
+{
+  "backend/main.mo": "Implements a waitlist with duplicate‑email checks, entry storage, and retrieval by normalized email.",
+  "feature_evidence.json": "Lists implemented features, associated files, components, tests, and confidence levels for the project.",
+  "frontend-file-summaries.txt": "Provides short descriptions of each frontend file’s purpose and functionality.",
+  "frontend/index.css": "Defines global Tailwind layers and light/dark theme CSS variables using OKLCH values.",
+  "frontend/index.html": "Basic HTML shell mounting the React app and loading main.tsx.",
+  "frontend/src/App.tsx": "Root React component that renders the OperixLandingPage.",
+  "frontend/src/components/landing/OperixLandingPage.tsx": "Renders the full landing page with hero, features, steps, visuals, and scroll-to-waitlist behavior.",
+  "frontend/src/components/landing/WaitlistForm.tsx": "Waitlist form with validation, React Query submission, and success/error states.",
+  "frontend/src/hooks/useActor.ts": "Creates and caches a backend actor using React Query and refreshes dependent queries when identity changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides Internet Identity auth client setup, login/logout handling, and identity context for the app.",
+  "frontend/src/hooks/useSubmitWaitlistEntry.ts": "Provides a React Query mutation hook to submit waitlist entries via the backend actor and invalidate the waitlist query on success.",
+  "frontend/src/index.css": "Defines Tailwind base styles, custom CSS variables, typography, and utility classes for the dark glassmorphism design.",
+  "frontend/src/lib/validation.ts": "Exports simple name and email validation helpers that return boolean validity and optional error messages.",
+  "frontend/src/main.tsx": "Bootstraps the React app with QueryClient and InternetIdentity providers and loads global styles.",
+  "frontend/tailwind.config.js": "Configures Tailwind with custom colors, fonts, animations, and plugins to support the project's neon dark theme.",
+  "project_state.json": "Describes project metadata, design requirements, existing features, and image assets for the Operix AI landing page."
+}

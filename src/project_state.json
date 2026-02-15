@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Create a modern, premium SaaS landing page for Operix AI (AI Business Automation platform) with a futuristic dark glassmorphism design focused on high-conversion early-access waitlist signups (no pricing).",
+  "architectural_notes": [
+    "Design direction: futuristic dark theme, glassmorphism UI, clean typography, neon blue/purple accents (premium “billion-dollar startup” look).",
+    "Product stage: early-stage beta; optimize for waitlist signups/early access rather than sales.",
+    "Content constraint: do not include pricing plans; emphasize free beta early access."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Futuristic AI automation dashboard UI mockup, dark glassmorphism with neon blue/purple accents (operix-dashboard-mockup.dim_1600x900.png)\n- Abstract futuristic dark background with subtle grid/particles and neon blue/purple glow accents (operix-hero-bg.dim_1920x1080.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-saas-landing-page-for-operix-ai-with-a-futuristic-dark-glassmorphism-visual-style-clean-typography-and-neon-blue-purple-accents-applied-consistently-across-all-sections",
+      "title": "Create a single-page SaaS landing page for “Operix AI” with a futuristic dark, glassmorphism visual style, clean typography, and neon blue + purple accents applied consistently across all sections.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-page-sections-in-the-specified-order-with-the-exact-required-copy-where-provided-hero-headline-subheadline-primary-cta-problem-features-5-items-how-it-works-3-steps-dashboard-preview-mockup-beta-invite-exact-text-waitlist-signup-form-full-name-email-address-button-label-trust-vision-and-footer-brand-name-contact-email-social-links-placeholders",
+      "title": "Implement the page sections in the specified order with the exact required copy where provided: Hero (headline/subheadline/primary CTA), Problem, Features (5 items), How It Works (3 steps), Dashboard Preview Mockup, Beta Invite (exact text), Waitlist Signup Form (Full Name + Email Address + button label), Trust/Vision, and Footer (brand name, contact email, social links placeholders).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-high-conversion-waitlist-focused-interactions-clicking-the-hero-primary-cta-should-scroll-focus-to-the-waitlist-signup-form-the-form-should-validate-required-fields-and-show-clear-success-error-states-without-navigating-away",
+      "title": "Create high-conversion waitlist-focused interactions: clicking the hero primary CTA should scroll/focus to the Waitlist Signup Form; the form should validate required fields and show clear success/error states without navigating away.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-connect-the-waitlist-form-to-the-backend-submission-method-using-the-app-s-existing-actor-react-query-patterns-without-modifying-any-frontend-immutable-paths",
+      "title": "Connect the waitlist form to the backend submission method using the app’s existing actor/React Query patterns (without modifying any frontend immutable paths).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-dashboard-preview-mockup-section-with-a-futuristic-ai-automation-dashboard-visual-static-image-asset-that-matches-the-dark-glass-neon-aesthetic",
+      "title": "Implement the Dashboard Preview Mockup section with a futuristic AI automation dashboard visual (static image asset) that matches the dark glass/neon aesthetic.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build Operix AI SaaS landing page with specified sections (Hero, Problem, Features, How It Works, Dashboard Preview, Beta Invite, Waitlist Form, Trust/Vision, Footer) and waitlist-focused CTAs (no pricing).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add backend support for waitlist signups: persist waitlist entries (Full Name, Email Address, created timestamp) and prevent duplicate signups by email (case-insensitive). Provide a public method to create an entry and return a clear success/error result.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Operix AI",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

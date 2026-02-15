@@ -1,0 +1,150 @@
+{
+  "kind": "build_request",
+  "title": "Operix AI premium SaaS landing page with early-access waitlist signup",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single-page SaaS landing page for “Operix AI” with a futuristic dark, glassmorphism visual style, clean typography, and neon blue + purple accents applied consistently across all sections.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Website style: Futuristic, dark theme, glassmorphism UI, billion-dollar startup design. Clean typography, neon blue and purple accents."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Landing page uses a dark theme with glassmorphism-style cards/panels and consistent neon blue/purple accent highlights.",
+        "Typography is clean and modern and consistent across headings, body, buttons, and forms.",
+        "No pricing section or pricing CTAs appear anywhere on the page."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement the page sections in the specified order with the exact required copy where provided: Hero (headline/subheadline/primary CTA), Problem, Features (5 items), How It Works (3 steps), Dashboard Preview Mockup, Beta Invite (exact text), Waitlist Signup Form (Full Name + Email Address + button label), Trust/Vision, and Footer (brand name, contact email, social links placeholders).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Include sections:\n\n1. Hero Section\nHeadline: “Hire an AI Employee for Your Business”\nSubheadline: “Automate replies, follow-ups, invoices & reminders — 24/7.”\nPrimary CTA Button: “Join Early Access — Free Beta”\n\n...\n\n6. Beta Invite Section\nText: “We’re launching Operix AI soon. Join the early access waitlist to test before public release.”\n\n7. Waitlist Signup Form\nFields:\n• Full Name\n• Email Address\nButton: “Request Early Access”\n\n...\n\nDO NOT include pricing plans.\nFocus on premium branding and high conversion waitlist design."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero section displays exactly: Headline “Hire an AI Employee for Your Business”, subheadline “Automate replies, follow-ups, invoices & reminders — 24/7.”, and a primary CTA button labeled “Join Early Access — Free Beta”.",
+        "Problem section clearly explains businesses lose clients due to late replies and missed follow-ups (English).",
+        "Features section lists exactly these five features: AI Auto Replies; Lead Tracking Dashboard; Invoice Generator; Payment Reminders; Business Workflow Automation.",
+        "How It Works section shows three steps in order: 1) Connect your business 2) Train your AI assistant 3) Automate conversations & operations.",
+        "Beta Invite section includes exactly: “We’re launching Operix AI soon. Join the early access waitlist to test before public release.”",
+        "Waitlist form includes two labeled fields (Full Name, Email Address) and submit button labeled “Request Early Access”.",
+        "Footer includes brand name “Operix AI”, a contact email (as plain text or mailto), and social links placeholders (non-functional placeholders are acceptable)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create high-conversion waitlist-focused interactions: clicking the hero primary CTA should scroll/focus to the Waitlist Signup Form; the form should validate required fields and show clear success/error states without navigating away.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "IMPORTANT: This is an early-stage beta product — focus on waitlist signups, not pricing sales."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero CTA scrolls to (or focuses) the waitlist form section.",
+        "Client-side validation prevents submission when Full Name is empty or Email Address is not a valid email format.",
+        "On success, the UI shows a confirmation message and disables or resets the form appropriately.",
+        "On failure, the UI shows an error message and allows retry."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add backend support for waitlist signups: persist waitlist entries (Full Name, Email Address, created timestamp) and prevent duplicate signups by email (case-insensitive). Provide a public method to create an entry and return a clear success/error result.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Waitlist Signup Form\nFields:\n• Full Name\n• Email Address\nButton: “Request Early Access”"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A canister method exists to submit a waitlist entry with full name and email.",
+        "Entries are persisted in stable storage so they remain after canister upgrades/restarts.",
+        "Duplicate submissions using the same email (case-insensitive) are rejected with a meaningful error result.",
+        "Method returns a structured success/error outcome that the frontend can display."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Connect the waitlist form to the backend submission method using the app’s existing actor/React Query patterns (without modifying any frontend immutable paths).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Focus on waitlist signups, not pricing sales."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Submitting the form calls the backend waitlist method and handles loading/success/error states in the UI.",
+        "No changes are required in any immutable frontend paths; integration is done via new components/hooks or existing non-immutable files.",
+        "Network/actor errors are surfaced to the user in a readable message."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement the Dashboard Preview Mockup section with a futuristic AI automation dashboard visual (static image asset) that matches the dark glass/neon aesthetic.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "5. Dashboard Preview Mockup\nShow a futuristic AI automation dashboard UI."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard Preview section is visually distinct and includes a single prominent dashboard mockup image.",
+        "The image is loaded from a static asset under frontend/public/assets/generated (not served from the backend).",
+        "The mockup styling aligns with the page’s dark, futuristic, neon-accent aesthetic."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not include pricing plans or pricing sales CTAs anywhere on the site.",
+    "Use English for all user-facing text.",
+    "Do not modify any files under the frontend immutable paths listed in SYSTEM_CONTEXT.",
+    "Backend must remain a single Motoko actor (single-actor architecture)."
+  ],
+  "nonGoals": [
+    "Building the actual automation product features (auto replies, invoice generation, etc.) beyond marketing copy and visuals.",
+    "Authentication or user accounts for waitlist signups.",
+    "Admin dashboard for viewing/exporting waitlist entries.",
+    "Third-party email marketing integrations (e.g., Mailchimp) or sending confirmation emails."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Futuristic AI automation dashboard UI mockup, dark glassmorphism with neon blue/purple accents (operix-dashboard-mockup.dim_1600x900.png)",
+      "Abstract futuristic dark background with subtle grid/particles and neon blue/purple glow accents (operix-hero-bg.dim_1920x1080.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

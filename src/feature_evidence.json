@@ -1,0 +1,101 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-page-saas-landing-page-for-operix-ai-with-a-futuristic-dark-glassmorphism-visual-style-clean-typography-and-neon-blue-purple-accents-applied-consistently-across-all-sections",
+      "featureTitle": "Create a single-page SaaS landing page for “Operix AI” with a futuristic dark, glassmorphism visual style, clean typography, and neon blue + purple accents applied consistently across all sections.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-page-sections-in-the-specified-order-with-the-exact-required-copy-where-provided-hero-headline-subheadline-primary-cta-problem-features-5-items-how-it-works-3-steps-dashboard-preview-mockup-beta-invite-exact-text-waitlist-signup-form-full-name-email-address-button-label-trust-vision-and-footer-brand-name-contact-email-social-links-placeholders",
+      "featureTitle": "Implement the page sections in the specified order with the exact required copy where provided: Hero (headline/subheadline/primary CTA), Problem, Features (5 items), How It Works (3 steps), Dashboard Preview Mockup, Beta Invite (exact text), Waitlist Signup Form (Full Name + Email Address + button label), Trust/Vision, and Footer (brand name, contact email, social links placeholders).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/landing/OperixLandingPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-high-conversion-waitlist-focused-interactions-clicking-the-hero-primary-cta-should-scroll-focus-to-the-waitlist-signup-form-the-form-should-validate-required-fields-and-show-clear-success-error-states-without-navigating-away",
+      "featureTitle": "Create high-conversion waitlist-focused interactions: clicking the hero primary CTA should scroll/focus to the Waitlist Signup Form; the form should validate required fields and show clear success/error states without navigating away.",
+      "files": [
+        "frontend/src/components/landing/OperixLandingPage.tsx",
+        "frontend/src/components/landing/WaitlistForm.tsx",
+        "frontend/src/lib/validation.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-connect-the-waitlist-form-to-the-backend-submission-method-using-the-app-s-existing-actor-react-query-patterns-without-modifying-any-frontend-immutable-paths",
+      "featureTitle": "Connect the waitlist form to the backend submission method using the app’s existing actor/React Query patterns (without modifying any frontend immutable paths).",
+      "files": [
+        "frontend/src/components/landing/WaitlistForm.tsx",
+        "frontend/src/hooks/useSubmitWaitlistEntry.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-dashboard-preview-mockup-section-with-a-futuristic-ai-automation-dashboard-visual-static-image-asset-that-matches-the-dark-glass-neon-aesthetic",
+      "featureTitle": "Implement the Dashboard Preview Mockup section with a futuristic AI automation dashboard visual (static image asset) that matches the dark glass/neon aesthetic.",
+      "files": [
+        "frontend/src/components/landing/OperixLandingPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

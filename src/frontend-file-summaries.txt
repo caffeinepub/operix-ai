@@ -1,0 +1,9 @@
+{
+  "frontend/src/index.css": "Global styles with dark futuristic theme, glassmorphism utilities, neon glow effects, and OKLCH color system with blue/purple accent tokens.",
+  "frontend/tailwind.config.js": "Extended Tailwind configuration with custom neon colors, Space Grotesk display font, glow shadows, and pulse-glow animation for the futuristic aesthetic.",
+  "frontend/src/App.tsx": "Root application component that renders the Operix AI landing page.",
+  "frontend/src/lib/validation.ts": "Client-side validation utilities for name and email fields with detailed error messages.",
+  "frontend/src/hooks/useSubmitWaitlistEntry.ts": "React Query mutation hook that submits waitlist entries to the backend and handles duplicate email errors.",
+  "frontend/src/components/landing/WaitlistForm.tsx": "Waitlist signup form component with validation, loading states, success/error feedback, and backend integration.",
+  "frontend/src/components/landing/OperixLandingPage.tsx": "Complete single-page landing layout with all required sections (Hero, Problem, Features, How It Works, Dashboard Preview, Beta Invite, Waitlist Form, Trust/Vision, Footer) in futuristic glassmorphism design."
+}

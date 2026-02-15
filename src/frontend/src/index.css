@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        --background: 0.145 0 0;
+        --foreground: 0.985 0 0;
+        --card: 0.205 0 0;
+        --card-foreground: 0.985 0 0;
+        --popover: 0.269 0 0;
+        --popover-foreground: 0.985 0 0;
+        --primary: 0.65 0.25 265;
+        --primary-foreground: 0.985 0 0;
+        --secondary: 0.55 0.22 285;
+        --secondary-foreground: 0.985 0 0;
+        --muted: 0.269 0 0;
+        --muted-foreground: 0.708 0 0;
+        --accent: 0.60 0.28 270;
+        --accent-foreground: 0.985 0 0;
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.985 0 0;
+        --border: 1 0 0 / 10%;
+        --input: 1 0 0 / 15%;
+        --ring: 0.65 0.25 265;
+        --chart-1: 0.65 0.25 265;
+        --chart-2: 0.55 0.22 285;
+        --chart-3: 0.60 0.28 270;
+        --chart-4: 0.70 0.20 250;
+        --chart-5: 0.50 0.18 290;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Space Grotesk', 'Inter', sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+    }
+}
+
+@layer utilities {
+    .glass-panel {
+        background: oklch(0.20 0 0 / 0.4);
+        backdrop-filter: blur(20px);
+        border: 1px solid oklch(1 0 0 / 0.1);
+        box-shadow: 
+            0 0 40px oklch(0.65 0.25 265 / 0.15),
+            inset 0 1px 0 oklch(1 0 0 / 0.1);
+    }
+
+    .glass-panel-hover {
+        transition: all 0.3s ease;
+    }
+
+    .glass-panel-hover:hover {
+        background: oklch(0.22 0 0 / 0.5);
+        border-color: oklch(0.65 0.25 265 / 0.3);
+        box-shadow: 
+            0 0 60px oklch(0.65 0.25 265 / 0.25),
+            inset 0 1px 0 oklch(1 0 0 / 0.15);
+        transform: translateY(-2px);
+    }
+
+    .neon-glow {
+        box-shadow: 
+            0 0 20px oklch(0.65 0.25 265 / 0.4),
+            0 0 40px oklch(0.55 0.22 285 / 0.2);
+    }
+
+    .neon-glow-strong {
+        box-shadow: 
+            0 0 30px oklch(0.65 0.25 265 / 0.6),
+            0 0 60px oklch(0.55 0.22 285 / 0.3),
+            0 0 90px oklch(0.60 0.28 270 / 0.2);
+    }
+
+    .text-gradient {
+        background: linear-gradient(135deg, 
+            oklch(0.75 0.25 265), 
+            oklch(0.65 0.22 285));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .bg-grid-pattern {
+        background-image: 
+            linear-gradient(oklch(0.65 0.25 265 / 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, oklch(0.65 0.25 265 / 0.05) 1px, transparent 1px);
+        background-size: 50px 50px;
+    }
+}
